@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+// versão do app: o GitHub Actions passa o número da montagem (VERSAO)
+def versao = (System.getenv('VERSAO') ?: '1') as Integer
+
+android {
+    namespace 'br.vitor.reinos'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'br.vitor.reinos'
+        minSdk 24
+        targetSdk 34
+        versionCode versao
+        versionName "1.0.${versao}"
+    }
+    signingConfigs {
+        release {
+            // usa a chave dos segredos do GitHub se existir; senão a chave de teste do repositório
+            storeFile file(System.getenv('CHAVE_ARQUIVO') ?: '../chave-teste.jks')
+            storePassword System.getenv('CHAVE_SENHA') ?: 'reinos123'
+            keyAlias System.getenv('CHAVE_ALIAS') ?: 'reinos'
+            keyPassword System.getenv('CHAVE_SENHA') ?: 'reinos123'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+        debug { signingConfig signingConfigs.release }
+    }
+    // o jogo (index.html da raiz) é copiado para app/src/main/assets antes de montar
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

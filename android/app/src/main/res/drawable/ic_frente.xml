@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- torre -->
+    <path android:fillColor="#B9B1A3" android:pathData="M38,34 h6 v6 h4 v-6 h6 v6 h4 v-6 h6 v6 h6 v-6 h0 v40 h-38 z"/>
+    <path android:fillColor="#8E8577" android:pathData="M57,40 h17 v34 h-17 z"/>
+    <path android:fillColor="#B9B1A3" android:pathData="M38,34 h6 v6 h-6 z M48,34 h6 v6 h-6 z M58,34 h6 v6 h-6 z M68,34 h6 v6 h-6 z"/>
+    <!-- pedras -->
+    <path android:fillColor="#00000000" android:strokeColor="#6E675C" android:strokeWidth="1.4" android:pathData="M38,50 h36 M38,62 h36 M50,40 v10 M62,50 v12 M46,62 v12"/>
+    <!-- portão -->
+    <path android:fillColor="#3A2A1C" android:pathData="M48,74 v-10 a8,8 0 0 1 16,0 v10 z"/>
+    <!-- bandeira -->
+    <path android:fillColor="#D9C08A" android:pathData="M55,20 h2 v14 h-2 z"/>
+    <path android:fillColor="#C0392B" android:pathData="M57,20 l11,4 l-11,4 z"/>
+</vector>

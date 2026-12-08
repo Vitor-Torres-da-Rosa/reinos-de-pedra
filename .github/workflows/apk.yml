@@ -1,0 +1,51 @@
+# Monta o app Android sozinho a cada envio e publica o .apk em "Releases".
+name: Montar APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Copiar o jogo para dentro do app
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp index.html android/app/src/main/assets/
+          [ -f version.txt ] && cp version.txt android/app/src/main/assets/ || true
+
+      - name: Montar o APK
+        working-directory: android
+        env:
+          VERSAO: ${{ github.run_number }}
+        run: |
+          if [ -n "${{ secrets.ASSINATURA_BASE64 }}" ]; then
+            echo "${{ secrets.ASSINATURA_BASE64 }}" | base64 -d > chave.jks
+            export CHAVE_ARQUIVO=$PWD/chave.jks CHAVE_SENHA="${{ secrets.ASSINATURA_SENHA }}" CHAVE_ALIAS="${{ secrets.ASSINATURA_ALIAS }}"
+          fi
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../Reinos-de-Pedra.apk
+
+      - name: Publicar em Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Reinos de Pedra ${{ github.run_number }}
+          body: |
+            Montado a partir do envio ${{ github.sha }}.
+            Baixe o arquivo **Reinos-de-Pedra.apk** abaixo e instale no celular.
+          files: Reinos-de-Pedra.apk
+          make_latest: true
