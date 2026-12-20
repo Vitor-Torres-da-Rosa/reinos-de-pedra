@@ -215,18 +215,18 @@ const UDEF={
  canhao:{n:'Canhão',hp:70,spd:30,atk:28,rng:220,rof:4,arm:2,sight:8,r:10,cost:{w:150,g:120},time:24,pop:2,proj:2,bonus:{b:70},d:'Arma de cerco. Destrói muralhas e edifícios.'}
 };
 const BDEF={
- centro:{n:'Centro Urbano',w:4,h:4,hp:2400,cost:{w:275,s:100},time:60,pop:10,drop:1,train:['aldeao'],tech:['arado','machado','picareta'],atk:5,rng:200,rof:2,sight:9,top:76,k:'U',d:'Treina aldeões, recebe recursos e atira flechas.'},
- casa:{n:'Casa',w:2,h:2,hp:350,cost:{w:30},time:12,pop:5,sight:4,top:24,k:'C',d:'+5 de população.'},
+ centro:{n:'Centro Urbano',w:5,h:5,hp:2400,cost:{w:275,s:100},time:60,pop:10,drop:1,train:['aldeao'],tech:['arado','machado','picareta'],atk:5,rng:200,rof:2,sight:9,top:76,k:'U',d:'Treina aldeões, recebe recursos e atira flechas.'},
+ casa:{n:'Casa',w:3,h:3,hp:350,cost:{w:30},time:12,pop:5,sight:4,top:24,k:'C',d:'+5 de população.'},
  fazenda:{n:'Fazenda',w:3,h:3,hp:150,cost:{w:60},time:10,walk:1,sight:3,top:4,k:'F',d:'Fonte infinita de comida.'},
- acamp:{n:'Acampamento',w:2,h:2,hp:400,cost:{w:100},time:16,drop:1,sight:4,top:22,k:'A',d:'Depósito de madeira, ouro e pedra perto da coleta.'},
- mercado:{n:'Mercado',w:3,h:3,hp:700,cost:{w:175},time:30,sight:4,top:36,k:'Y',d:'Troque recursos: venda 100 por 60 de ouro ou compre 100 por 130 de ouro.'},
- templo:{n:'Templo',w:3,h:3,hp:900,cost:{w:120,s:150},time:40,sight:5,top:50,k:'I',d:'Cura lentamente suas unidades a até 6 casas.'},
- celeiro:{n:'Celeiro',w:2,h:2,hp:450,cost:{w:120},time:20,drop:1,sight:4,top:30,k:'N',d:'Silos de grãos: ponto de entrega e +700 de armazenamento de cada recurso.'},
+ acamp:{n:'Acampamento',w:3,h:3,hp:400,cost:{w:100},time:16,drop:1,sight:4,top:22,k:'A',d:'Depósito de madeira, ouro e pedra perto da coleta.'},
+ mercado:{n:'Mercado',w:4,h:4,hp:700,cost:{w:175},time:30,sight:4,top:36,k:'Y',d:'Troque recursos: venda 100 por 60 de ouro ou compre 100 por 130 de ouro.'},
+ templo:{n:'Templo',w:4,h:4,hp:900,cost:{w:120,s:150},time:40,sight:5,top:50,k:'I',d:'Cura lentamente suas unidades a até 6 casas.'},
+ celeiro:{n:'Celeiro',w:3,h:3,hp:450,cost:{w:120},time:20,drop:1,sight:4,top:30,k:'N',d:'Silos de grãos: ponto de entrega e +700 de armazenamento de cada recurso.'},
  moinho:{n:'Moinho',w:3,h:3,hp:650,cost:{w:160,s:60},time:30,drop:1,sight:4,top:40,k:'J',d:'Ponto de entrega. Fazendas a até 10 casas produzem 25% mais comida.'},
- quartel:{n:'Quartel',w:3,h:3,hp:1000,cost:{w:175},time:30,train:['infantaria'],tech:['armadura'],sight:5,top:34,k:'Q',d:'Treina infantaria.'},
- arqueria:{n:'Campo de Arqueiros',w:3,h:3,hp:900,cost:{w:175},time:30,train:['arqueiro'],tech:['flechas'],sight:5,top:30,k:'R',d:'Treina arqueiros.'},
- estabulo:{n:'Estábulo',w:3,h:3,hp:900,cost:{w:175,g:25},time:30,train:['cavalaria'],sight:5,top:30,k:'E',d:'Treina cavalaria.'},
- oficina:{n:'Oficina de Cerco',w:3,h:3,hp:900,cost:{w:200,g:100},time:35,train:['canhao'],sight:5,top:32,k:'O',d:'Constrói canhões.'},
+ quartel:{n:'Quartel',w:4,h:4,hp:1000,cost:{w:175},time:30,train:['infantaria'],tech:['armadura'],sight:5,top:34,k:'Q',d:'Treina infantaria.'},
+ arqueria:{n:'Campo de Arqueiros',w:4,h:4,hp:900,cost:{w:175},time:30,train:['arqueiro'],tech:['flechas'],sight:5,top:30,k:'R',d:'Treina arqueiros.'},
+ estabulo:{n:'Estábulo',w:4,h:4,hp:900,cost:{w:175,g:25},time:30,train:['cavalaria'],sight:5,top:30,k:'E',d:'Treina cavalaria.'},
+ oficina:{n:'Oficina de Cerco',w:4,h:4,hp:900,cost:{w:200,g:100},time:35,train:['canhao'],sight:5,top:32,k:'O',d:'Constrói canhões.'},
  torre:{n:'Torre',w:2,h:2,hp:900,cost:{w:50,s:125},time:30,atk:7,rng:230,rof:1.5,sight:9,top:64,k:'T',d:'Atira flechas em inimigos próximos.'},
  muralha:{n:'Muralha de Pedra',w:1,h:1,hp:600,cost:{s:5},time:5,sight:2,top:20,k:'M',d:'Arraste para erguer um trecho de muralha.'},
  portao:{n:'Portão de Pedra',w:1,h:1,hp:900,cost:{s:30},time:12,sight:3,top:26,k:'G',gate:1,d:'Suas tropas e aldeões passam; inimigos ficam barrados. Pode ser posto sobre um trecho de muralha.'}
@@ -882,8 +882,8 @@ const V=[];for(let k=0;k<3;k++)V.push(addUnit('aldeao',team,tc.x+s*(-20+k*20),tc
  derive(false)}
 function derive(rebuild){if(!S.era)S.era=[4,4];if(!S.anim)S.anim=[];for(const e of S.ents)if(e.k==='b'&&!e.gar)e.gar=[];if(rebuild){EM.clear();occ.fill(0);blk.fill(0);gateT.fill(0);for(const e of S.ents){EM.set(e.id,e);if(e.k==='b')mark(e,e.id)}for(const a of S.anim)EM.set(a.id,a)}
  nz=mkNoise(S.seed);renderTerrain();computePop();updFog();sel=[];place=null}
-const IA=.75,PX=(x,y)=>(x-y)*IA,PY=(x,y)=>(x+y)*IA*.5;let SHX=0,SHY=0;
-function isoT(){const z=cam.z*DPR;ctx.setTransform(IA*z,IA*.5*z,-IA*z,IA*.5*z,(-cam.x*cam.z+SHX)*DPR,(-cam.y*cam.z+SHY)*DPR)}
+const IA=.75,IK=.4,PX=(x,y)=>(x-y)*IA,PY=(x,y)=>(x+y)*IA*IK;let SHX=0,SHY=0;
+function isoT(){const z=cam.z*DPR;ctx.setTransform(IA*z,IA*IK*z,-IA*z,IA*IK*z,(-cam.x*cam.z+SHX)*DPR,(-cam.y*cam.z+SHY)*DPR)}
 function upT(ax,ay,k=1,sx=ax,sy=ay){const z=cam.z;ctx.setTransform(z*k*DPR,0,0,z*k*DPR,((PX(sx,sy)-k*ax-cam.x)*z+SHX)*DPR,((PY(sx,sy)-k*ay-cam.y)*z+SHY)*DPR)}
 function bK(e){return Math.max(1,((e.w+e.h)*T*IA)/(e.w*T+16)*1.02)}
 function bT(e){const fx=(e.tx+e.w)*T,fy=(e.ty+e.h)*T,i=.16;upT((e.tx+e.w/2)*T,(e.ty+e.h)*T+4,bK(e),fx-e.w*T*i,fy-e.h*T*i)}
@@ -969,12 +969,13 @@ const AMAP=ART[4];
 const PROPS=[['p_fire','p_totem','e_firetripod','e_cookfire','e_fishrack','e_skullarch','e_banners','e_meathang'],['n_well','n_totem','e_pots','e_cart2','e_wagon','e_meatrack2'],['b_well','n_statue','e_pots','e_cart2'],['i_monument','b_well','cart','goods'],['m_monument','logs','crates','cart','goods','firepit']];
 const NM={centro:['Centro Tribal','Centro da Aldeia','Centro Urbano','Capital Imperial','Centro da Cidade'],casa:['Cabana Primitiva','Casa de Madeira','Casa de Pedra Avançada','Casa Imperial','Casa Medieval'],acamp:['Armazém de Recursos','Armazém','Armazém Central','Arsenal','Arsenal Real'],quartel:['Campo de Treinamento','Quartel','Quartel Avançado','Quartel Imperial','Quartel Real'],fazenda:['Fazenda','Fazenda','Fazenda Avançada','Fazenda Imperial','Fazenda Medieval'],arqueria:['Campo de Arqueiros','Campo de Arqueiros','Campo de Arqueiros','Campo de Treinamento','Campo de Arqueiros'],palicada:['Muralha de Madeira','Muralha de Madeira','Muralha de Madeira','Muralha de Madeira','Muralha de Madeira'],celeiro:['Celeiro','Celeiro','Celeiro Real','Grande Celeiro','Grande Celeiro'],moinho:['Moinho','Moinho','Moinho','Moinho Avançado','Moinho de Vento'],estabulo:['Estábulo','Estábulo','Estábulo','Estábulo de Guerra','Estábulo Real'],torre:['Torre de Vigia','Torre de Vigia','Torre de Defesa','Torre de Defesa Avançada','Torre de Guarda'],muralha:['Muralha de Pedra','Muralha de Pedra','Muralha Fortificada','Muralha de Pedra Reforçada','Muralha do Castelo'],portao:['Portão Tribal','Portão Fortificado','Portão de Bronze','Portão Fortificado','Portão do Castelo'],oficina:['Oficina de Cerco','Oficina de Cerco','Oficina de Cerco','Oficina de Cerco Avançada','Oficina de Cerco'],castelo:['Castelo Real','Castelo Real','Castelo Real','Fortaleza','Castelo Real'],mercado:['Mercado Primitivo','Mercado Primitivo','Mercado','Mercado Imperial','Mercado Medieval'],templo:['Templo Tribal','Templo Tribal','Templo','Templo Imperial','Catedral']};
 for(const t in NM)if(BDEF[t])Object.defineProperty(BDEF[t],'n',{get(){return NM[t][typeof S!=='undefined'&&S&&S.era?S.era[0]:0]},configurable:true});
-function eraArt(t,era){for(let e=era;e>=0;e--){const m=ART[e];if(m&&m[t]&&(e<4||era>=4))return [m[t],e]}return null}
-function bArt(t,team,id){const r=eraArt(t,S.era[team]);if(!r)return null;const m=r[0];const k=Array.isArray(m[0])?m[0][Math.abs(id|0)%m[0].length]:m[0];const i=AIMG[k];return i?[i,m[1],r[1]]:null}
+function eraArt(t,era){for(let e=era;e>=0;e--){const m=ART[e];if(m&&m[t]&&(e<4||era>=4))return [m[t],e]}for(let e=era+1;e<4;e++){const m=ART[e];if(m&&m[t])return [m[t],e]}return null}
+function bArt(t,team,id){const r=eraArt(t,S.era[team]);if(!r)return null;const m=r[0];const k=Array.isArray(m[0])?m[0][Math.abs(id|0)%m[0].length]:m[0];const i=AIMG[k];return i?[i,m[1],r[1],k]:null}
+const AFIT={"p_center":[0.5,1.0516,0.5],"p_tent":[0.5,1.069,0.5],"p_shelter":[0.5,1.05,0.5],"p_store":[0.5,1.0221,0.5],"p_camp":[0.5,1.0689,0.5],"n_hall":[0.5,1.0601,0.5],"n_house1":[0.5,1.0693,0.5],"n_house2":[0.5,1.0828,0.5],"n_house3":[0.4696,1.2829,0.5304],"n_store":[0.5,1.088,0.5],"n_training":[0.5,1.05,0.5],"n_farm":[0.5,1.0506,0.5],"e_wheat":[0.5,1.0293,0.5],"e_vegfield":[0.4538,1.2768,0.5462],"p_archery":[0.5885,1.0874,0.5885],"p_palisade":[0.6962,1.0489,0.6962],"e_silos":[0.5192,1.2372,0.5192],"n_market":[0.5115,1.2,0.5115],"n_watch":[0.3824,1.1122,0.6176],"n_gate":[0.5,1.0707,0.5],"n_windmill":[0.5,1.0405,0.5],"n_temple":[0.5,1.1048,0.5],"b_center":[0.5688,1.1286,0.5688],"b_house1":[0.5,1.1453,0.5],"b_house2":[0.5,1.0377,0.5],"b_store":[0.5,1.1238,0.5],"b_barracks":[0.5,1.108,0.5],"b_archery":[0.5,1.1172,0.5],"b_stable":[0.5,1.0368,0.5],"b_tower":[0.5,1.0366,0.5],"b_gate":[0.5,1.148,0.5],"b_granary":[0.6154,1.118,0.6154],"b_mill":[0.5,1.0257,0.5],"b_market":[0.5,1.1329,0.5],"b_temple":[0.5,1.0966,0.5],"i_capital":[0.5,1.0721,0.5],"i_villa":[0.5,1.0389,0.5],"i_arsenal":[0.5,1.0176,0.5],"i_barracks":[0.5,1.0318,0.5],"i_farm":[0.5,1.0303,0.5],"i_archery":[0.5,1.0367,0.5],"i_siege":[0.5,1.0726,0.5],"i_tower":[0.5,1.0279,0.5],"i_gate":[0.5,1.1415,0.5],"i_granary":[0.5,1.0806,0.5],"i_mill":[0.5,1.0177,0.5],"i_market":[0.5,1.0566,0.5],"i_temple":[0.5,1.1098,0.5],"m_castle":[0.5,1.0637,0.5],"m_center":[0.5,1.027,0.5],"m_house":[0.5,1.0577,0.5],"m_mansion":[0.5,1.0432,0.5],"m_arsenal":[0.5,1.0328,0.5],"m_barracks":[0.5,1.0824,0.5],"m_farm":[0.5,1.0304,0.5],"m_archery":[0.5,1.0286,0.5],"m_stable":[0.5,1.0473,0.5],"m_siege":[0.5,1.0274,0.5],"m_tower":[0.5,1.0498,0.5],"m_gate":[0.5385,1.2,0.5385],"m_granary":[0.5,1.0602,0.5],"m_windmill":[0.5,1.0183,0.5],"m_market":[0.5,1.0254,0.5],"m_cathedral":[0.5,1.0151,0.5]};
 function camT(){const z=cam.z;ctx.setTransform(z*DPR,0,0,z*DPR,(-cam.x*z+SHX)*DPR,(-cam.y*z+SHY)*DPR)}
-function drawArt(e,a,prog=1,alpha=1){const[img,f]=a;camT();const fx=(e.tx+e.w)*T,fy=(e.ty+e.h)*T,cx=PX((e.tx+e.w/2)*T,(e.ty+e.h/2)*T),W=(e.w+e.h)*T*IA*f,H=W*img.height/img.width,by=PY(fx,fy)+W*(e.t==='fazenda'?.02:.06);
+function drawArt(e,a,prog=1,alpha=1){const img=a[0],F=AFIT[a[3]]||[.5,1,.5,1];camT();const fx=(e.tx+e.w)*T,fy=(e.ty+e.h)*T,bx=PX(fx,fy),hwD=(e.w+e.h)*.5*T*IA,W=hwD/F[2],H=W*img.height/img.width*(F[3]||1),cx=bx-(F[0]-.5)*W,by=PY(fx,fy)-(F[1]-1)*H;
  if(prog<1){ctx.save();ctx.beginPath();ctx.rect(cx-W,by-H*prog,W*2,H*prog);ctx.clip();ctx.globalAlpha=.85}else ctx.globalAlpha=alpha;
- ctx.drawImage(img,cx-W/2,by-H,W,H);ctx.globalAlpha=1;if(prog<1)ctx.restore();
+ ctx.drawImage(img,cx-W/2,by-H,W,H);ctx.globalAlpha=1;if(prog<1)ctx.restore();if(window.__dbgFoot){isoT();ctx.strokeStyle='#ff00ff';ctx.lineWidth=1.5;ctx.strokeRect(e.tx*T,e.ty*T,e.w*T,e.h*T);camT()}
  if(prog>=1&&e.id&&e.w>=2&&e.t!=='fazenda'&&e.t!=='torre'){let pe=a[2];while(pe>0&&!PROPS[pe])pe--;const PL=PROPS[pe];const p=AIMG[PL[e.id%PL.length]];if(p&&e.id%3){const pw=Math.min(46,e.w*T*.5),ph=pw*p.height/p.width,px=PX(e.tx*T,(e.ty+e.h)*T)+W*.08,py=PY(e.tx*T,(e.ty+e.h)*T)+4;ctx.drawImage(p,px-pw/2,py-ph,pw,ph)}}}
 function drawBld(e){{const a=bArt(e.t,e.team,e.id);if(a){isoT();if(e.t!=='fazenda'||e.prog<1){ctx.fillStyle='rgba(20,14,6,.25)';ctx.fillRect(e.tx*T-2,e.ty*T-2,e.w*T+4,e.h*T+4)}if(sel.includes(e.id)){ctx.strokeStyle=e.team?'#ff6a5a':'#8eff7a';ctx.lineWidth=2;ctx.strokeRect(e.tx*T+1,e.ty*T+1,e.w*T-2,e.h*T-2)}if(e.prog<1){ctx.fillStyle='rgba(110,80,45,.75)';ctx.fillRect(e.tx*T+2,e.ty*T+2,e.w*T-4,e.h*T-4)}drawArt(e,a,e.prog);return}}const d=BDEF[e.t],s=bSpr(e.t,e.team,bSty(e.t,S.era[e.team])),X=e.tx*T-8,Y=e.ty*T-d.top,W=e.w*T+16,H=e.h*T+d.top+8;const flat=e.t==='fazenda'&&e.prog>=1;
  isoT();if(!flat){ctx.fillStyle='rgba(20,14,6,.28)';ctx.fillRect(e.tx*T-2,e.ty*T-2,e.w*T+4,e.h*T+4)}
@@ -1097,7 +1098,7 @@ function updTop(){const r=S.res[0];const cp=capOf(0);for(const k of RES){$('r'+k
 let toastT=0;function toast(s){if(/insuficientes|inválido|cheia|Precisa|Nenhum/.test(s))snd('error');const t=$('toast');t.textContent=s;t.hidden=false;toastT=2.5}
 
 // ---------- commands ----------
-function toWorld(p){const u=(cam.x+p.x/cam.z)/IA,v=(cam.y+p.y/cam.z)/(IA*.5);return{x:(u+v)/2,y:(v-u)/2}}
+function toWorld(p){const u=(cam.x+p.x/cam.z)/IA,v=(cam.y+p.y/cam.z)/(IA*IK);return{x:(u+v)/2,y:(v-u)/2}}
 function pickAt(wx,wy){let best=null,bd=1e9;for(const e of S.ents){if(e.dead||e.k!=='u')continue;if(e.team&&!vis[tIdx(e.x,e.y)])continue;const hh=unitH(e),d=Math.hypot(PX(e.x,e.y)-PX(wx,wy),PY(e.x,e.y)-hh*.45-PY(wx,wy));if(d<hh*.45+4&&d<bd){bd=d;best=e}}if(best)return best;
  let bb=null,bdp=-1e9;const qx=PX(wx,wy),qy=PY(wx,wy);for(const e of S.ents){if(e.dead||e.k!=='b')continue;if(e.team&&!S.exp[e.ty*MW+e.tx])continue;
   if(wx>=e.tx*T&&wx<=(e.tx+e.w)*T&&wy>=e.ty*T&&wy<=(e.ty+e.h)*T)return e;
@@ -1130,7 +1131,7 @@ function screenTile(p,t){const w=toWorld(p),d=BDEF[t||place.t];return[Math.floor
 
 // ---------- input ----------
 function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;const z=Math.max(.56,Math.min(1.25,VW/1440,VH/760));document.documentElement.style.setProperty('--z',z.toFixed(3));topH=$('top').getBoundingClientRect().bottom;botH=Math.max(0,VH-$('miniW').getBoundingClientRect().top)*.5;if(S)clampCam()}
-function clampCam(){const vw=VW/cam.z,vh=VH/cam.z,x0=-MH*T*IA,x1=MW*T*IA,y1=(MW+MH)*T*IA*.5;cam.x=clamp(cam.x,x0-vw/2,x1-vw/2);cam.y=clamp(cam.y,-vh/2,y1-vh/2)}
+function clampCam(){const vw=VW/cam.z,vh=VH/cam.z,x0=-MH*T*IA,x1=MW*T*IA,y1=(MW+MH)*T*IA*IK;cam.x=clamp(cam.x,x0-vw/2,x1-vw/2);cam.y=clamp(cam.y,-vh/2,y1-vh/2)}
 function zoomAt(px,py,f){const qx=cam.x+px/cam.z,qy=cam.y+py/cam.z;cam.z=clamp(cam.z*f,.45,2.4);cam.x=qx-px/cam.z;cam.y=qy-py/cam.z;clampCam()}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{if(!running)return;cv.setPointerCapture(e.pointerId);const p={x:e.offsetX,y:e.offsetY};mouse.mouse=e.pointerType==='mouse';
